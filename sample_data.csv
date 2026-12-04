@@ -1,0 +1,22 @@
+sprint,ticket_id,title,status,story_points,start_date,done_date,assignee
+Sprint 24,T-101,Add password reset flow,Done,5,2026-10-13,2026-10-17,Alex Rivera
+Sprint 24,T-102,Fix invoice rounding,Done,3,2026-10-13,2026-10-15,Priya Shah
+Sprint 24,T-103,Update dashboard filters,Done,8,2026-10-14,2026-10-22,Jordan Lee
+Sprint 24,T-104,Document billing API,In Progress,5,2026-10-16,,Sam Chen
+Sprint 24,T-105,Correct timezone on calendar,Done,2,2026-10-20,2026-10-21,Morgan Blake
+Sprint 24,T-106,Hide expired promo banners,To Do,3,2026-10-22,,Alex Rivera
+Sprint 25,T-107,Add export to CSV for reports,Done,8,2026-10-27,2026-11-04,Priya Shah
+Sprint 25,T-108,Design review for checkout,Done,1,2026-10-30,2026-10-30,Jordan Lee
+Sprint 25,T-109,Fix empty search results,Done,3,2026-10-27,2026-10-29,Sam Chen
+Sprint 25,T-110,Improve mobile nav,In Progress,5,2026-10-28,,Morgan Blake
+Sprint 25,T-111,Add audit log events,Done,5,2026-10-29,2026-11-05,Alex Rivera
+Sprint 25,T-112,Clarify error messages,To Do,2,2026-11-03,,Priya Shah
+Sprint 25,T-113,Refresh help center links,Done,2,2026-11-04,2026-11-06,Jordan Lee
+Sprint 26,T-114,Add two-factor prompt,Done,5,2026-11-10,2026-11-14,Sam Chen
+Sprint 26,T-115,Rebuild notification queue,In Progress,8,2026-11-10,,Alex Rivera
+Sprint 26,T-116,Fix typo on settings page,Done,1,2026-11-11,2026-11-11,Morgan Blake
+Sprint 26,T-117,Map legacy account fields,Blocked,5,2026-11-12,,Priya Shah
+Sprint 26,T-118,Write release notes,Done,2,2026-11-13,2026-11-17,Jordan Lee
+Sprint 26,T-119,Spike on cache invalidation,In Progress,,2026-11-14,,Sam Chen
+Sprint 26,T-120,Update privacy banner,To Do,3,2026-11-18,,Morgan Blake
+Sprint 26,T-121,Tighten session timeout,Done,3,2026-11-15,2026-11-20,Alex Rivera
