@@ -102,6 +102,70 @@ def format_days(value):
     return f"{value:.2f} days"
 
 
+def health_cycle_time(row):
+    if not is_done(row):
+        return None
+    start = row["start_date"].strip()
+    done = row["done_date"].strip()
+    if not start or not done:
+        return None
+    start_day = datetime.strptime(start, "%Y-%m-%d")
+    done_day = datetime.strptime(done, "%Y-%m-%d")
+    return (done_day - start_day).days
+
+
+def build_health_report(rows):
+    stats = defaultdict(lambda: {"velocity": 0, "carryover": 0, "cycle_times": []})
+    for x in rows:
+        pts = int(str(x["story_points"]).replace(",", "").strip())
+        sprint = x["sprint"].strip()
+        if is_done(x):
+            stats[sprint]["velocity"] += pts
+        else:
+            stats[sprint]["carryover"] += pts
+        days = health_cycle_time(x)
+        if days is not None:
+            stats[sprint]["cycle_times"].append(days)
+    report = []
+    for sprint in sorted(stats):
+        data = stats[sprint]
+        total = data["velocity"] + data["carryover"]
+        share = (data["carryover"] / total) if total else 0
+        health = "On Track" if share <= 0.20 else "At Risk"
+        report.append(
+            {
+                "sprint": sprint,
+                "velocity": data["velocity"],
+                "carryover": data["carryover"],
+                "avg_cycle_time": average(data["cycle_times"]),
+                "health": health,
+            }
+        )
+    return report
+
+
+def export_health_report(report, out_path):
+    path = Path("sprint_health.csv")
+    fieldnames = ["sprint", "velocity", "carryover", "avg_cycle_time", "health"]
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+        for row in report:
+            writer.writerow(row)
+    return str(path)
+
+
+def print_health_report(report, out=sys.stdout):
+    print("Sprint health:", file=out)
+    print(file=out)
+    for row in report:
+        print(f"{row['sprint']}: {row['health']}", file=out)
+        print(f"  Velocity: {row['velocity']}", file=out)
+        print(f"  Carryover: {row['carryover']}", file=out)
+        print(f"  Average cycle time: {format_days(row['avg_cycle_time'])}", file=out)
+        print(file=out)
+
+
 def print_report(rows, out=sys.stdout):
     stats, blank_points = summarize_sprints(rows)
     all_times = []
@@ -123,6 +187,16 @@ def parse_args(argv=None):
         description="Print velocity, carryover, and average cycle time by sprint."
     )
     parser.add_argument("csv_path", help="Path to the sprint ticket CSV file")
+    parser.add_argument(
+        "--health",
+        action="store_true",
+        help="Also print a sprint health report (On Track or At Risk)",
+    )
+    parser.add_argument(
+        "--export",
+        metavar="PATH",
+        help="Write the sprint health report to this CSV path",
+    )
     return parser.parse_args(argv)
 
 
@@ -130,6 +204,13 @@ def main(argv=None):
     args = parse_args(argv)
     rows = load_rows(args.csv_path)
     print_report(rows)
+    if args.health or args.export:
+        report = build_health_report(rows)
+        if args.health:
+            print(file=sys.stdout)
+            print_health_report(report)
+        if args.export:
+            export_health_report(report, args.export)
 
 
 if __name__ == "__main__":
